@@ -1,0 +1,292 @@
+:root {
+  --bg-color: #ffffff;
+  --text-color: #1a1a1a;
+  --primary-color: #f9a8d4; /* pink accent */
+  --primary-hover: #f472b6;
+  --surface-color: #f3f4f6;
+  --border-color: #e5e7eb;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --sidebar-bg: #ffffff;
+  --dark-green: #8a1538; /* brand maroon (name kept from the shared Freon base) */
+  --brand-1: #8a1538;
+  --brand-purple: #7e22ce;
+  --brand-pink: #ec4899;
+}
+
+.dark {
+  --bg-color: #121212;
+  --text-color: #f3f4f6;
+  --primary-color: #fbcfe8; /* Brighter version for dark mode */
+  --primary-hover: #f9a8d4;
+  --surface-color: #1e1e1e;
+  --border-color: #374151;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --sidebar-bg: #1e1e1e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Utilities */
+.btn-primary {
+  background-color: var(--dark-green);
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 2rem; /* The buttons in reference are more rounded/pill-shaped */
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary:hover {
+  background-color: #6e0f2c; /* Slightly darker shade of dark-green */
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.dark .btn-primary {
+  color: #ffffff;
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+
+.input-field:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Table rows that open something on click */
+.row-clickable:hover {
+  background-color: var(--surface-color);
+}
+
+/* Skeleton placeholders (see components/Skeleton.tsx) */
+@keyframes skeleton-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+.skeleton {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    var(--surface-color) 25%,
+    color-mix(in srgb, var(--border-color) 70%, var(--surface-color)) 37%,
+    var(--surface-color) 63%
+  );
+  background-size: 400% 100%;
+  animation: skeleton-shimmer 1.4s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+/* ---------- CMT 360 ---------- */
+.btn-primary {
+  background-image: linear-gradient(120deg, #8a1538, #7e22ce);
+}
+.btn-primary:hover {
+  background-image: linear-gradient(120deg, #6e0f2c, #6b21a8);
+}
+.btn-primary:disabled {
+  cursor: not-allowed;
+}
+
+.cmt-panel {
+  background-color: var(--bg-color);
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
+}
+
+/* Compact inputs inside data-entry grids */
+.cell-input {
+  width: 100%;
+  min-width: 4.5rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.45rem;
+  background: var(--bg-color);
+  color: var(--text-color);
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+.cell-input:focus {
+  border-color: #ec4899;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.15);
+}
+.cell-input.is-dirty {
+  background: color-mix(in srgb, #ec4899 8%, var(--bg-color));
+  border-color: color-mix(in srgb, #ec4899 50%, var(--border-color));
+}
+
+.seg {
+  display: inline-flex;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  gap: 0.2rem;
+}
+.seg button {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-color);
+  opacity: 0.7;
+}
+.seg button.active {
+  opacity: 1;
+  color: #fff;
+  background-image: linear-gradient(120deg, #8a1538, #7e22ce);
+}
+
+.level-option {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  font-size: 0.86rem;
+  text-align: left;
+  color: var(--text-color);
+  background: var(--bg-color);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.level-option:hover {
+  border-color: color-mix(in srgb, #a855f7 60%, var(--border-color));
+}
+.level-option.selected {
+  border-color: #a855f7;
+  background: color-mix(in srgb, #a855f7 10%, var(--bg-color));
+}
+.level-num {
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: #fff;
+}
+
+@media (max-width: 820px) {
+  .ov-top {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.form-section {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: #be185d;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--border-color);
+}
+.dark .form-section {
+  color: #f9a8d4;
+}
+.code-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.6rem;
+  height: 2.2rem;
+  padding: 0 0.45rem;
+  border-radius: 0.6rem;
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background-image: linear-gradient(140deg, #8a1538, #7e22ce);
+  flex-shrink: 0;
+}
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border-color);
+  overflow-x: auto;
+}
+.tabs button {
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  opacity: 0.6;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+}
+.tabs button.active {
+  opacity: 1;
+  color: #be185d;
+  border-bottom-color: #ec4899;
+}
+.dark .tabs button.active {
+  color: #f9a8d4;
+}
+
+@media (max-width: 980px) {
+  .eval-layout {
+    grid-template-columns: 1fr !important;
+  }
+  .eval-layout aside {
+    position: static !important;
+  }
+}

@@ -1,0 +1,46 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Env files (keep .env.example committed)
+.env
+.env.*
+!.env.example
+# Public build values for production (see the file's header)
+!.env.production
+
+# Source spreadsheets: their data is already in supabase/migrations
+*.xlsx
+
+# Supabase CLI local state (linked project ref, pooler URL, versions)
+supabase/.temp/
+
+# Firebase / Google service account keys: never commit (stored as Supabase secrets instead)
+*firebase-adminsdk*.json
+*service-account*.json
+
+# Seed generated from internal Excel workbooks (vendor legal data, contract numbers, names): keep out of the public repo.
+# Regenerate with scripts/import_excel.py
+supabase/seed/*.sql
+.claude/settings.local.json
