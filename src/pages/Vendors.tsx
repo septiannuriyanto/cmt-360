@@ -4,6 +4,7 @@ import { Plus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Select from '../components/Select';
 import { Badge, EmptyRow, ErrorBox, Field, Modal, PageHeader, Panel, SearchInput, Spinner, Table, Td, Toggle } from '../components/ui';
+import { fillPage, fillPanel } from '../components/layout';
 import { secondaryButtonStyle } from './admin/styles';
 import { PRIV, db, fmtDate, kbliStatus, toText, useQuery, type Vendor } from '../lib/cmt';
 
@@ -112,7 +113,7 @@ const Vendors: React.FC = () => {
   }, [data, search, status]);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+    <div style={fillPage}>
       <PageHeader
         title="Vendor"
         subtitle="Database vendor lokal: legalitas, kontrak, dan jumlah unit."
@@ -121,7 +122,7 @@ const Vendors: React.FC = () => {
         )}
       />
       {error && <ErrorBox>{error}</ErrorBox>}
-      <Panel pad={false}>
+      <Panel pad={false} style={fillPanel}>
         <div style={{ display: 'flex', gap: '0.75rem', padding: '1rem 1.25rem', flexWrap: 'wrap', alignItems: 'center' }}>
           <SearchInput value={search} onChange={setSearch} placeholder="Cari nama, kode, stakeholder…" />
           <div className="seg">
@@ -132,7 +133,7 @@ const Vendors: React.FC = () => {
           <span style={{ marginLeft: 'auto', fontSize: '0.85rem', opacity: 0.6 }}>{rows.length} vendor</span>
         </div>
         {!data ? <Spinner /> : (
-          <Table head={['Vendor', 'Stakeholder', 'Legalitas', 'Unit', 'Kontrak s/d', 'Status']} align={['left', 'left', 'left', 'right', 'left', 'left']}>
+          <Table fill head={['Vendor', 'Stakeholder', 'Legalitas', 'Unit', 'Kontrak s/d', 'Status']} align={['left', 'left', 'left', 'right', 'left', 'left']}>
             {rows.length === 0 && <EmptyRow colSpan={6}>Tidak ada vendor.</EmptyRow>}
             {rows.map((v) => {
               const k = kbliStatus(v.kbli);

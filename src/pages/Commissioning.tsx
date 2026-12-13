@@ -3,6 +3,7 @@ import { Plus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Select from '../components/Select';
 import { EmptyRow, ErrorBox, Field, Modal, PageHeader, Panel, Pill, SearchInput, Spinner, Table, Td } from '../components/ui';
+import { fillPage, fillPanel } from '../components/layout';
 import { linkButtonStyle, secondaryButtonStyle } from './admin/styles';
 import { EQUIPMENT_TYPES, PRIV, db, fmtDate, toText, useVendorOptions } from '../lib/cmt';
 
@@ -109,14 +110,14 @@ const Commissioning: React.FC = () => {
   }, [tick]);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+    <div style={fillPage}>
       <PageHeader
         title="Commissioning"
         subtitle="Data commissioning unit (No Reg) dan masa berlakunya. Status Expiring = habis dalam 30 hari."
         action={editable && <button className="btn-primary" onClick={() => setEditing(null)} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><Plus size={18} /> Commissioning</button>}
       />
       {error && <ErrorBox>{error}</ErrorBox>}
-      <Panel pad={false}>
+      <Panel pad={false} style={fillPanel}>
         <div style={{ display: 'flex', gap: '0.75rem', padding: '1rem 1.25rem', flexWrap: 'wrap', alignItems: 'center' }}>
           <SearchInput value={search} onChange={(v) => { setSearch(v); setPage(0); }} placeholder="Cari No Reg, perusahaan, jenis…" />
           <div className="seg">
@@ -126,7 +127,7 @@ const Commissioning: React.FC = () => {
           </div>
         </div>
         {!rows ? <Spinner /> : (
-          <Table maxHeight="62vh" head={['No Reg', 'Jenis', 'Perusahaan', 'User', 'Inspeksi', 'Expired', 'Status', 'Pemeriksa', '']}>
+          <Table fill head={['No Reg', 'Jenis', 'Perusahaan', 'User', 'Inspeksi', 'Expired', 'Status', 'Pemeriksa', '']}>
             {rows.length === 0 && <EmptyRow colSpan={9}>Tidak ada data.</EmptyRow>}
             {rows.map((r) => (
               <tr key={r.id}>

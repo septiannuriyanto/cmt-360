@@ -4,6 +4,7 @@ import { Plus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Select from '../components/Select';
 import { Badge, EmptyRow, ErrorBox, Field, Modal, PageHeader, Panel, SearchInput, Spinner, Table, Td, Toggle } from '../components/ui';
+import { fillPage, fillPanel } from '../components/layout';
 import { linkButtonStyle, secondaryButtonStyle } from './admin/styles';
 import { EQUIPMENT_TYPES, MAX_UNIT_AGE as MAX_AGE, PRIV, db, fmt, rupiah, toNum, toText, unitAge, useQuery, useVendorOptions, type Unit } from '../lib/cmt';
 
@@ -75,11 +76,11 @@ export const UnitForm: React.FC<{ unit?: Unit | null; vendorId?: string; onClose
   );
 };
 
-export const UnitTable: React.FC<{ units: Unit[]; showVendor?: boolean; canEdit: boolean; onEdit: (u: Unit) => void }> = ({ units, showVendor, canEdit, onEdit }) => {
+export const UnitTable: React.FC<{ units: Unit[]; showVendor?: boolean; canEdit: boolean; onEdit: (u: Unit) => void; fill?: boolean }> = ({ units, showVendor, canEdit, onEdit, fill }) => {
   const navigate = useNavigate();
   const head = ['Unit ID', ...(showVendor ? ['Vendor'] : []), 'Jenis', 'Merk / type', 'Tahun', 'Fuel index', 'Sewa / jam', 'Status', ''];
   return (
-    <Table head={head} align={['left', ...(showVendor ? ['left' as const] : []), 'left', 'left', 'right', 'right', 'right', 'left', 'right']}>
+    <Table fill={fill} head={head} align={['left', ...(showVendor ? ['left' as const] : []), 'left', 'left', 'right', 'right', 'right', 'left', 'right']}>
       {units.length === 0 && <EmptyRow colSpan={head.length}>Belum ada unit.</EmptyRow>}
       {units.map((u) => {
         const age = unitAge(u.year_made);
@@ -124,7 +125,7 @@ const Units: React.FC = () => {
   const types = useMemo(() => [...new Set((data ?? []).map((u) => u.equipment_type))].sort(), [data]);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+    <div style={fillPage}>
       <PageHeader
         title="Unit Alat Berat"
         subtitle="Database unit vendor: umur alat, fuel index kontrak, dan harga sewa."
@@ -133,13 +134,13 @@ const Units: React.FC = () => {
         )}
       />
       {error && <ErrorBox>{error}</ErrorBox>}
-      <Panel pad={false}>
+      <Panel pad={false} style={fillPanel}>
         <div style={{ display: 'flex', gap: '0.75rem', padding: '1rem 1.25rem', flexWrap: 'wrap', alignItems: 'center' }}>
           <SearchInput value={search} onChange={setSearch} placeholder="Cari unit ID, vendor, model…" />
           <div style={{ width: '13rem' }}><Select value={type} onChange={setType} placeholder="Semua jenis" options={types} /></div>
           <span style={{ marginLeft: 'auto', fontSize: '0.85rem', opacity: 0.6 }}>{rows.length} unit</span>
         </div>
-        {!data ? <Spinner /> : <UnitTable units={rows} showVendor canEdit={can(PRIV.MANAGE_MASTER)} onEdit={setEditing} />}
+        {!data ? <Spinner /> : <UnitTable fill units={rows} showVendor canEdit={can(PRIV.MANAGE_MASTER)} onEdit={setEditing} />}
       </Panel>
       {editing !== undefined && <UnitForm unit={editing} onClose={() => setEditing(undefined)} onSaved={() => { setEditing(undefined); reload(); }} />}
     </div>

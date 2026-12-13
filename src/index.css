@@ -290,3 +290,77 @@ button {
     position: static !important;
   }
 }
+
+/* Floating save button (components/ui.tsx SaveBar) */
+.save-fab,
+.save-toast {
+  position: fixed;
+  right: 1.75rem;
+  bottom: 1.75rem;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+}
+.save-fab {
+  padding: 0.9rem 1.15rem 0.9rem 1.35rem;
+  font-size: 1rem;
+  background-image: linear-gradient(120deg, #8a1538, #7e22ce 55%, #ec4899);
+  box-shadow: 0 16px 34px -10px rgba(126, 34, 206, 0.65), 0 4px 10px rgba(138, 21, 56, 0.25);
+  animation: save-fly-in 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.save-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px -10px rgba(126, 34, 206, 0.75), 0 6px 14px rgba(138, 21, 56, 0.3);
+}
+.save-fab:active {
+  transform: scale(0.97);
+}
+.save-fab:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}
+.save-fab-count {
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: #8a1538;
+  background: #fff;
+}
+.save-toast {
+  padding: 0.75rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: #047857;
+  box-shadow: 0 12px 28px -10px rgba(4, 120, 87, 0.6);
+  animation: save-fly-in 0.4s cubic-bezier(0.2, 0.9, 0.25, 1.15) both, save-fade-out 0.4s ease 3s forwards;
+}
+@keyframes save-fly-in {
+  from { opacity: 0; transform: translate(60px, 60px) scale(0.6); }
+  to { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+@keyframes save-fade-out {
+  to { opacity: 0; transform: translateY(12px); visibility: hidden; }
+}
+@media (max-width: 767px) {
+  .save-fab,
+  .save-toast {
+    right: 1rem;
+    bottom: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .save-fab,
+  .save-toast {
+    animation: none;
+  }
+}

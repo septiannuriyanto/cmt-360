@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { EmptyRow, ErrorBox, PageHeader, Panel, SaveBar, SearchInput, Spinner, Table, Td } from '../components/ui';
+import { fillPage, fillPanel } from '../components/layout';
 import { PRIV, db, fmt, monthKey, periodLabel, periodOf, toNum, toneFor } from '../lib/cmt';
 
 const OHSAP = [
@@ -95,7 +96,7 @@ const QhseInput: React.FC = () => {
   );
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+    <div style={fillPage}>
       <PageHeader
         title="QHSE Bulanan"
         subtitle="Pencapaian OHSAP per komponen (0-100%), KPLH, CSMS (jatuh tempo tgl 27), Hai doc dan penyerahan limbah B3."
@@ -103,13 +104,13 @@ const QhseInput: React.FC = () => {
       />
       {error && <ErrorBox>{error}</ErrorBox>}
       {!editable && <ErrorBox>Anda hanya bisa melihat. Input butuh privilege INPUT_QHSE.</ErrorBox>}
-      <Panel pad={false}>
+      <Panel pad={false} style={fillPanel}>
         <div style={{ display: 'flex', gap: '0.75rem', padding: '1rem 1.25rem', alignItems: 'center', flexWrap: 'wrap' }}>
           <SearchInput value={search} onChange={setSearch} placeholder="Cari vendor…" />
           <span style={{ marginLeft: 'auto', fontSize: '0.85rem', opacity: 0.6 }}>{periodLabel(periodOf(month))} · {rows.length} vendor</span>
         </div>
         {!vendors ? <Spinner /> : (
-          <Table maxHeight="65vh" head={['Vendor', ...OHSAP.map((f) => f.label), 'OHSAP', ...OTHER.map((f) => f.label), 'CSMS submit', 'Limbah B3']} align={['left', ...Array(13).fill('right'), 'left', 'left'] as ('left' | 'right')[]}>
+          <Table fill head={['Vendor', ...OHSAP.map((f) => f.label), 'OHSAP', ...OTHER.map((f) => f.label), 'CSMS submit', 'Limbah B3']} align={['left', ...Array(13).fill('right'), 'left', 'left'] as ('left' | 'right')[]}>
             {rows.length === 0 && <EmptyRow colSpan={14}>Tidak ada vendor aktif.</EmptyRow>}
             {rows.map((vendor) => {
               const v = values[vendor.id] ?? blank();

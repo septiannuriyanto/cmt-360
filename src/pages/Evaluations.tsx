@@ -4,6 +4,7 @@ import { Plus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Select from '../components/Select';
 import { Badge, EmptyRow, ErrorBox, PageHeader, Panel, Pill, SearchInput, Spinner, Table, Td } from '../components/ui';
+import { fillPage, fillPanel } from '../components/layout';
 import { CATEGORY_COLOR, PRIV, db, fmt, fmtDate, periodLabel, useQuery, type Evaluation } from '../lib/cmt';
 
 const THIS_YEAR = new Date().getFullYear();
@@ -33,14 +34,14 @@ const Evaluations: React.FC = () => {
   const canCreate = can(PRIV.INPUT_OPERATION) || can(PRIV.INPUT_EVALUATION);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+    <div style={fillPage}>
       <PageHeader
         title="Evaluasi CSI & CMT"
         subtitle="CSI: survey kepuasan bulanan (Operation). CMT: evaluasi kinerja kontraktor MFA-FM-CMT-001 per periode."
         action={canCreate && <button className="btn-primary" onClick={() => navigate('/dashboard/evaluations/new')} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><Plus size={18} /> Evaluasi baru</button>}
       />
       {error && <ErrorBox>{error}</ErrorBox>}
-      <Panel pad={false}>
+      <Panel pad={false} style={fillPanel}>
         <div style={{ display: 'flex', gap: '0.75rem', padding: '1rem 1.25rem', flexWrap: 'wrap', alignItems: 'center' }}>
           <SearchInput value={search} onChange={setSearch} placeholder="Cari vendor…" />
           <div className="seg">
@@ -51,7 +52,7 @@ const Evaluations: React.FC = () => {
           <span style={{ marginLeft: 'auto', fontSize: '0.85rem', opacity: 0.6 }}>{rows.length} evaluasi</span>
         </div>
         {!data ? <Spinner /> : (
-          <Table maxHeight="65vh" head={['Vendor', 'Form', 'Periode', 'Nilai', 'Kategori', 'Status', 'Evaluator']} align={['left', 'left', 'left', 'right', 'left', 'left', 'left']}>
+          <Table fill head={['Vendor', 'Form', 'Periode', 'Nilai', 'Kategori', 'Status', 'Evaluator']} align={['left', 'left', 'left', 'right', 'left', 'left', 'left']}>
             {rows.length === 0 && <EmptyRow colSpan={7}>Belum ada evaluasi.</EmptyRow>}
             {rows.map((e) => (
               <tr key={e.id} className="row-clickable" style={{ cursor: 'pointer' }} onClick={() => navigate(`/dashboard/evaluations/${e.id}`)}>

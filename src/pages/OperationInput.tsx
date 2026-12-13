@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { EmptyRow, ErrorBox, PageHeader, Panel, SaveBar, SearchInput, Spinner, Table, Td } from '../components/ui';
+import { fillPage, fillPanel } from '../components/layout';
 import { PRIV, db, fmt, fuelTone, monthKey, periodLabel, periodOf, toNum, toneFor } from '../lib/cmt';
 
 interface UnitRow {
@@ -89,7 +90,7 @@ const OperationInput: React.FC = () => {
   const groupStarts = useMemo(() => new Set(rows.filter((u, i) => i === 0 || (rows[i - 1].vendors?.name ?? '') !== (u.vendors?.name ?? '')).map((u) => u.id)), [rows]);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+    <div style={fillPage}>
       <PageHeader
         title="PA & Fuel Ratio"
         subtitle="Input bulanan Operation: physical availability, hour meter, konsumsi BBM, breakdown, P2H dan rekonsiliasi time sheet."
@@ -97,13 +98,13 @@ const OperationInput: React.FC = () => {
       />
       {error && <ErrorBox>{error}</ErrorBox>}
       {!editable && <ErrorBox>Anda hanya bisa melihat. Input butuh privilege INPUT_OPERATION.</ErrorBox>}
-      <Panel pad={false}>
+      <Panel pad={false} style={fillPanel}>
         <div style={{ display: 'flex', gap: '0.75rem', padding: '1rem 1.25rem', alignItems: 'center', flexWrap: 'wrap' }}>
           <SearchInput value={search} onChange={setSearch} placeholder="Cari unit atau vendor…" />
           <span style={{ marginLeft: 'auto', fontSize: '0.85rem', opacity: 0.6 }}>{periodLabel(periodOf(month))} · {rows.length} unit</span>
         </div>
         {!units ? <Spinner /> : (
-          <Table maxHeight="65vh" head={['Unit', ...FIELDS.map((f) => f.label), 'Fuel ratio', 'Target', 'Deviasi']} align={['left', 'right', 'right', 'right', 'right', 'right', 'right', 'right', 'right', 'right']}>
+          <Table fill head={['Unit', ...FIELDS.map((f) => f.label), 'Fuel ratio', 'Target', 'Deviasi']} align={['left', 'right', 'right', 'right', 'right', 'right', 'right', 'right', 'right', 'right']}>
             {rows.length === 0 && <EmptyRow colSpan={10}>Tidak ada unit aktif.</EmptyRow>}
             {rows.map((u) => {
               const v = values[u.id] ?? blank();

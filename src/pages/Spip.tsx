@@ -3,6 +3,7 @@ import { Plus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Select from '../components/Select';
 import { EmptyRow, ErrorBox, Field, Modal, PageHeader, Panel, Pill, SearchInput, Spinner, Table, Td } from '../components/ui';
+import { fillPage, fillPanel } from '../components/layout';
 import { linkButtonStyle, secondaryButtonStyle } from './admin/styles';
 import { PRIV, db, fmtDate, toText, useVendorOptions } from '../lib/cmt';
 
@@ -102,14 +103,14 @@ const Spip: React.FC = () => {
   const today = new Date().toISOString().slice(0, 10);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+    <div style={fillPage}>
       <PageHeader
         title="SPIP"
         subtitle="Sarana, Prasarana, Instalasi dan Peralatan: jadwal pemeliharaan dan pengujian kelayakan."
         action={editable && <button className="btn-primary" onClick={() => setEditing(null)} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><Plus size={18} /> SPIP</button>}
       />
       {error && <ErrorBox>{error}</ErrorBox>}
-      <Panel pad={false}>
+      <Panel pad={false} style={fillPanel}>
         <div style={{ display: 'flex', gap: '0.75rem', padding: '1rem 1.25rem', flexWrap: 'wrap', alignItems: 'center' }}>
           <SearchInput value={search} onChange={(v) => { setSearch(v); setPage(0); }} placeholder="Cari ID, perusahaan, jenis, lokasi…" />
           <div className="seg">
@@ -117,7 +118,7 @@ const Spip: React.FC = () => {
           </div>
         </div>
         {!rows ? <Spinner /> : (
-          <Table maxHeight="62vh" head={['ID SPIP', 'Kategori', 'Jenis', 'Perusahaan', 'Lokasi', 'Status', 'Pemeliharaan berikutnya', 'Uji kelayakan', '']}>
+          <Table fill head={['ID SPIP', 'Kategori', 'Jenis', 'Perusahaan', 'Lokasi', 'Status', 'Pemeliharaan berikutnya', 'Uji kelayakan', '']}>
             {rows.length === 0 && <EmptyRow colSpan={9}>Tidak ada data.</EmptyRow>}
             {rows.map((r) => (
               <tr key={r.id}>

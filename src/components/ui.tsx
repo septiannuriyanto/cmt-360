@@ -1,5 +1,5 @@
 import React from 'react';
-import { Loader2 } from 'lucide-react';
+import { CheckCircle2, Loader2, Save } from 'lucide-react';
 import { MONTHS } from '../lib/cmt';
 import { thStyle, tdStyle } from '../pages/admin/styles';
 
@@ -34,8 +34,9 @@ export const Spinner: React.FC<{ label?: string }> = ({ label }) => (
 );
 
 // Horizontally scrolling table with sticky header
-export const Table: React.FC<{ head: React.ReactNode[]; children: React.ReactNode; maxHeight?: string; align?: ('left' | 'right' | 'center')[] }> = ({ head, children, maxHeight = '70vh', align }) => (
-  <div style={{ overflow: 'auto', maxHeight, borderRadius: '0.75rem' }}>
+// fill: grow to the rest of a FillPanel (page fills the viewport, table scrolls inside)
+export const Table: React.FC<{ head: React.ReactNode[]; children: React.ReactNode; maxHeight?: string; align?: ('left' | 'right' | 'center')[]; fill?: boolean }> = ({ head, children, maxHeight = '70vh', align, fill }) => (
+  <div style={{ overflow: 'auto', borderRadius: '0.75rem', ...(fill ? { flex: 1, minHeight: 0 } : { maxHeight }) }}>
     <table style={{ width: '100%', borderCollapse: 'separate', borderSpacing: 0 }}>
       <thead>
         <tr>
@@ -140,11 +141,21 @@ export const Toolbar: React.FC<{ children: React.ReactNode }> = ({ children }) =
   <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>{children}</div>
 );
 
-export const SaveBar: React.FC<{ dirty: number; saving: boolean; onSave: () => void; message?: string | null }> = ({ dirty, saving, onSave, message }) => (
-  <div style={{ position: 'sticky', bottom: '0.75rem', zIndex: 5, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', padding: '0.75rem 1rem', borderRadius: '1rem', background: 'linear-gradient(120deg, #2a0a1f, #4c1d95)', color: '#fff', boxShadow: '0 12px 28px -10px rgba(76, 29, 149, 0.6)' }}>
-    <span style={{ fontSize: '0.9rem', opacity: 0.9 }}>{message ?? (dirty ? `${dirty} baris berubah, belum disimpan` : 'Tidak ada perubahan')}</span>
-    <button className="btn-primary" disabled={!dirty || saving} onClick={onSave} style={{ background: '#ec4899', opacity: !dirty || saving ? 0.6 : 1, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-      {saving && <Loader2 size={16} style={{ animation: 'spin 1s linear infinite' }} />} Simpan
-    </button>
-  </div>
-);
+// Floating save button: flies in at the bottom-right while there are unsaved changes.
+// After a save, the success message shows briefly in the same spot.
+export const SaveBar: React.FC<{ dirty: number; saving: boolean; onSave: () => void; message?: string | null }> = ({ dirty, saving, onSave, message }) => {
+  if (dirty > 0) {
+    return (
+      <button className="save-fab" onClick={onSave} disabled={saving} aria-label={`Simpan ${dirty} perubahan`}>
+        {saving ? <Loader2 size={18} style={{ animation: 'spin 1s linear infinite' }} /> : <Save size={18} />}
+        Simpan
+        <span className="save-fab-count">{dirty}</span>
+      </button>
+    );
+  }
+  return message ? (
+    <div className="save-toast" role="status">
+      <CheckCircle2 size={18} /> {message}
+    </div>
+  ) : null;
+};
